@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F6F6F5" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="description" content="LHI Cloud — your sharpest hardware analyst never sleeps. SMART disk health, thermals, GPU and hardware change detection for Linux machines, condensed into one morning health brief." />
+    <link rel="icon" href="data:," />
+    <title>LHI Cloud — Your sharpest hardware analyst never sleeps.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css">
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="snd-header" id="siteHeader">
+      <div class="wrap snd-header-in">
+        <a class="brand" href="#" id="brandHome" aria-label="LHI Cloud home">
+          <svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><g fill="#2B4168"><circle cx="4" cy="4" r="2.4"/><circle cx="13.5" cy="4" r="2.4"/><circle cx="23" cy="4" r="2.4" fill="#A4AAB8"/><circle cx="4" cy="13.5" r="2.4"/><circle cx="13.5" cy="13.5" r="3.4" fill="#0A0B0E"/><circle cx="23" cy="13.5" r="2.4"/><circle cx="4" cy="23" r="2.4" fill="#A4AAB8"/><circle cx="13.5" cy="23" r="2.4"/><circle cx="23" cy="23" r="2.4" fill="#EFECE0" stroke="#DFE1E6"/></g></svg>
+          <span class="brand-name">LHI Cloud<small>Linux Hardware Intelligence</small></span>
+        </a>
+        <span class="proto-badge">Prototype</span>
+        <nav class="snd-nav" id="topNav" aria-label="Sections">
+          <span id="navPill" aria-hidden="true"></span>
+          <a href="#overview" data-nav="overview" class="active">Overview</a>
+          <a href="#channels" data-nav="channels">Channels</a>
+          <a href="#modalities" data-nav="modalities">Modalities</a>
+          <a href="#watch" data-nav="watch">Watch</a>
+          <a href="#plans" data-nav="plans">Plans</a>
+        </nav>
+        <nav class="view-switch" aria-label="Switch view">
+          <button type="button" id="btnLanding" aria-pressed="true">Product</button>
+          <button type="button" id="btnDash" aria-pressed="false">Dashboard</button>
+        </nav>
+        <button type="button" class="btn btn-ink btn-sm" id="navPilot">Join the pilot</button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#0A0B0E" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="brand-name" style="font-size:18px">LHI Cloud</span>
+        <button type="button" class="menu-btn" id="drawerClose" style="display:grid" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#0A0B0E" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav aria-label="Menu sections">
+        <a href="#overview">Overview</a>
+        <a href="#channels">Channels</a>
+        <a href="#modalities">Modalities</a>
+        <a href="#watch">Watch</a>
+        <a href="#guardrails">Guardrails</a>
+        <a href="#compare">Compare</a>
+        <a href="#plans">Plans</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <button type="button" class="btn btn-ink" id="drawerPilot" style="margin-top:26px;align-self:flex-start">Join the pilot</button>
+      <p class="mono" style="color:var(--muted);font-size:12px;margin-top:auto">Prototype — dashboard readings are simulated demo data.</p>
+    </div>
+
+    <main id="main">
+      <!-- ==================== LANDING ==================== -->
+      <div id="viewLanding">
+
+        <section class="hero-zone" id="overview">
+          <div class="wrap">
+            <div class="snd-frame hero-frame">
+              <div class="hero-top">
+                <div>
+                  <p class="hero-eyebrow">The hardware intelligence layer · Linux</p>
+                  <h1>
+                    <span class="line-mask"><span>Your sharpest</span></span>
+                    <span class="line-mask"><span>hardware analyst</span></span>
+                    <span class="line-mask"><span>never sleeps.</span></span>
+                  </h1>
+                  <p class="hero-lead">
+                    General monitoring watches your software. <strong>LHI Cloud watches the physical machine</strong> —
+                    SMART disk wear, thermals, GPU, memory and every hardware change — read by one tiny C agent
+                    while you sleep, and condensed into a health brief before your first coffee.
+                  </p>
+                  <div class="hero-cta">
+                    <button type="button" class="btn btn-white magnet" id="heroStart">Start free <span aria-hidden="true">→</span></button>
+                    <button type="button" class="btn btn-frost" data-goto-dash>Open the dashboard</button>
+                  </div>
+                  <p class="hero-micro">One agent. Every physical signal. Brief at 04:00 UTC.</p>
+                </div>
+                <div class="install-card">
+                  <div class="ic-k"><span>Install the agent</span><b>~45 KB · C11</b></div>
+                  <div class="install" role="group" aria-label="Install command">
+                    <div class="row">
+                      <span class="prompt">$</span>
+                      <code id="installCmd">curl -fsSL https://get.lhi.dev/install.sh | sh</code>
+                      <button type="button" class="copy-btn" id="copyInstall">copy</button>
+                    </div>
+                    <div class="row" style="margin-top:6px">
+                      <span class="prompt">$</span>
+                      <code>lhi-agent --register <span class="cmt"># pairing code, under a minute</span></code>
+                    </div>
+                  </div>
+                  <div class="hero-facts">
+                    <span><b>1</b> static binary</span>
+                    <span><b>30s</b> sample interval</span>
+                    <span><b>0</b> dependencies</span>
+                    <span><b>3</b> machines free</span>
+                  </div>
+                  <p class="install-note">Prototype note: the install endpoint is not live yet — this page is a design prototype of the hosted product.</p>
+                </div>
+              </div>
+
+              <div class="hero-field" id="heroField">
+                <svg class="ht-poster" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100">
+                  <defs>
+                    <pattern id="htpHero" width="4.5" height="4.5" patternUnits="userSpaceOnUse">
+                      <circle cx="2.25" cy="2.25" r="0.85" fill="#EFECE0" opacity="0.5"/>
+                    </pattern>
+                    <radialGradient id="htgHero" cx="72%" cy="30%" r="80%">
+                      <stop offset="0%" stop-color="#EFECE0" stop-opacity="0.85"/>
+                      <stop offset="45%" stop-color="#2B4168" stop-opacity="0.55"/>
+                      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#htgHero)"/>
+                  <rect width="100" height="100" fill="url(#htpHero)"/>
+                </svg>
+                <canvas class="ht-canvas" id="heroCanvas" aria-label="Live halftone dot-matrix field visualising hardware signals from rex"></canvas>
+                <button type="button" class="hud hud-cpu" data-goto-channel="cpu" aria-pressed="true"><span class="hd"></span>CPU <b class="tnum" id="hudCpu">34%</b></button>
+                <button type="button" class="hud hud-gpu" data-goto-channel="gpu" aria-pressed="false"><span class="hd"></span>GPU <b class="tnum" id="hudGpu">12%</b></button>
+                <button type="button" class="hud hud-smart" data-goto-channel="smart" aria-pressed="false"><span class="hd"></span>SMART <b class="tnum">97%</b></button>
+                <button type="button" class="hud hud-thermal" data-goto-channel="thermal" aria-pressed="false"><span class="hd"></span>THERMAL <b class="tnum" id="hudTmp">57°C</b></button>
+                <span class="telemetry" id="heroTelemetry">FIELD 01 · PITCH <b>6.0 PX</b> · CH <b>CPU</b> · SAMPLE 30S</span>
+                <button type="button" class="wake-btn" id="wakeField">Tap to wake the field</button>
+              </div>
+            </div>
+
+            <div class="readings" aria-label="Simulated live readings from rex">
+              <div class="hc-item"><div class="k">CPU · 12 threads</div><div class="v"><span id="hCpu">34</span>% <small>· <span id="hCpuT">57</span>°C</small></div></div>
+              <div class="hc-item"><div class="k">GPU · Radeon iGPU</div><div class="v"><span id="hGpu">12</span>% <small>· <span id="hGpuT">49</span>°C</small></div></div>
+              <div class="hc-item"><div class="k">NVMe SMART</div><div class="v">97% <small>health · 44°C</small></div></div>
+              <div class="hc-item"><div class="k">Signal state</div><div class="v"><span class="sim-tag">Simulated</span> <small>· no changes since boot</small></div></div>
+            </div>
+            <p class="readings-cap">Simulated live readings · workstation “rex” · the builder's own machine</p>
+          </div>
+        </section>
+
+        <section class="block" id="channels">
+          <div class="wrap">
+            <div class="sec-head center">
+              <p class="idx">01 / Channels</p>
+              <h2>Six channels. One machine, fully read.</h2>
+              <p>The agent is the same C11 engine as the open-source Linux Hardware Intelligence project — no Python, no JVM, no 300&nbsp;MB collector. Pick a channel: the halftone field above re-tunes to how that signal actually behaves.</p>
+            </div>
+            <div class="chan-rail" id="chanRail" role="group" aria-label="Telemetry channels"></div>
+            <div class="chan-detail" id="chanDetail" aria-live="polite">
+              <div>
+                <h3 id="cdTitle">Load, clocks and silicon thermals</h3>
+                <p id="cdBody">Per-core utilisation, frequency scaling and throttling events — the difference between “the server is slow” and “core 7 has been pinned at 100% since the deploy”.</p>
+              </div>
+              <div class="cd-src" id="cdSrc"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="modalities">
+          <div class="wrap">
+            <div class="sec-head center">
+              <p class="idx">02 / Cross-modal aperture</p>
+              <h2>Better understanding across modalities</h2>
+              <p>Six kinds of raw signal go in overnight. One condensed health brief comes out — every claim locked to the sensor line it came from. Simulated overnight on rex.</p>
+            </div>
+            <div class="snd-frame aperture-band" id="apertureBand">
+              <div class="ht-wrap">
+                <svg class="ht-poster" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100">
+                  <defs>
+                    <pattern id="htpBand" width="5" height="5" patternUnits="userSpaceOnUse">
+                      <circle cx="2.5" cy="2.5" r="0.9" fill="#EFECE0" opacity="0.45"/>
+                    </pattern>
+                    <radialGradient id="htgBand" cx="25%" cy="20%" r="85%">
+                      <stop offset="0%" stop-color="#2B4168" stop-opacity="0.8"/>
+                      <stop offset="60%" stop-color="#EFECE0" stop-opacity="0.28"/>
+                      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#htgBand)"/>
+                  <rect width="100" height="100" fill="url(#htpBand)"/>
+                </svg>
+                <canvas class="ht-canvas" id="bandCanvas" aria-hidden="true"></canvas>
+              </div>
+              <div class="aperture-tiles" id="apertureTiles" role="group" aria-label="Signal modalities"></div>
+              <div class="aperture-meta">
+                <span class="am-l" id="apertureMeta">APERTURE · CH CPU · PITCH 6.0 PX</span>
+                <button type="button" class="hud-btn" id="bandToggle" aria-pressed="true">Pause field</button>
+              </div>
+            </div>
+
+            <div class="deck" id="deck">
+              <div class="deck-card">
+                <div class="dk"><span>Raw overnight signals</span><b id="deckRawCh">CH · CPU</b></div>
+                <div class="raw-lines" id="deckRaw"></div>
+              </div>
+              <div class="deck-arrow" aria-hidden="true">
+                <svg width="30" height="18" viewBox="0 0 30 18" fill="none"><path d="M1 9h26M21 2l7 7-7 7" stroke="#2B4168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="deck-card brief">
+                <div class="dk"><span>Condensed health brief</span><b>04:00 UTC</b></div>
+                <div class="brief-lines" id="deckBrief"></div>
+              </div>
+            </div>
+            <p class="keys-hint">Keys <b>1</b>–<b>6</b> switch channels · <b>←</b> <b>→</b> cycle · citations name the exact sensor log behind every line.</p>
+          </div>
+        </section>
+
+        <section class="block" id="watch">
+          <div class="wrap">
+            <div class="sec-head">
+              <p class="idx">03 / Overnight watch</p>
+              <h2>The night shift, on the record</h2>
+              <p>Machines rarely die at noon with everyone watching. Scrub the watch — 22:00 to 07:00 UTC — and see what the agent was doing while the building was dark. Simulated night on rex.</p>
+            </div>
+            <div class="snd-frame watch-frame">
+              <div class="horizon" id="horizon" aria-hidden="true">
+                <div class="hz-line"></div>
+                <div class="hz-sun" id="hzSun" style="left:6%;opacity:.25"></div>
+              </div>
+              <div class="watch-stops" role="group" aria-label="Shift stops">
+                <button type="button" data-stop="0" aria-pressed="true">22:00 UTC</button>
+                <button type="button" data-stop="210" aria-pressed="false">01:30 UTC</button>
+                <button type="button" data-stop="360" aria-pressed="false">04:00 UTC</button>
+                <button type="button" data-stop="540" aria-pressed="false">07:00 UTC</button>
+              </div>
+              <div class="watch-slider-row">
+                <span class="wt">Watch time<b id="watchClock">22:00</b></span>
+                <input type="range" class="snd-range" id="watchSlider" min="0" max="540" step="5" value="0" aria-label="Scrub the overnight watch, 22:00 to 07:00 UTC" />
+                <span class="wt" style="text-align:right">Phase<b id="watchPhase" style="font-size:14px">Watch begins</b></span>
+              </div>
+              <div class="watch-readout">
+                <div>
+                  <h3 id="watchTitle">Baseline taken, lights out</h3>
+                  <p id="watchBody">The agent snapshots the full hardware inventory, verifies the boot fingerprint against last night's, and settles into 30-second sampling. Anything that changes from here is an event, not a mystery.</p>
+                </div>
+                <div class="watch-nums">
+                  <div class="watch-num"><div class="k">CPU package</div><div class="v"><span id="watchTemp">57</span>°C</div></div>
+                  <div class="watch-num"><div class="k">Fleet load</div><div class="v"><span id="watchLoad">34</span>%</div></div>
+                  <div class="watch-num"><div class="k">Events so far</div><div class="v" id="watchEvents">0</div></div>
+                  <div class="watch-num"><div class="k">Disks watched</div><div class="v">2 <small>· SMART on</small></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="guardrails">
+          <div class="wrap">
+            <div class="sec-head">
+              <p class="idx">04 / Guardrails &amp; proof</p>
+              <h2>Built like it will be audited</h2>
+              <p>An agent that reads your hardware sits in a position of trust. These are the rules it runs under — and the numbers are from the builder's own machine, not a brochure.</p>
+            </div>
+            <div class="tilt-row" id="tiltRow">
+              <article class="tilt-card">
+                <span class="tk">Pillar 01</span>
+                <h3>Hardware fields only</h3>
+                <p>The agent sends temperatures, utilisation, SMART counters and device models — serials hashed at rest. No file contents, no process names, no user data. The exact field list is published in the open-source engine repository, so you don't have to take our word for it.</p>
+              </article>
+              <article class="tilt-card">
+                <span class="tk">Pillar 02</span>
+                <h3>Citation-locked briefs</h3>
+                <p>Every line of the morning brief names the sensor log it came from — the SMART attribute, the hwmon channel, the boot it happened in. If a claim can't point at its source line, it doesn't ship in the brief.</p>
+              </article>
+              <article class="tilt-card">
+                <span class="tk">Pillar 03</span>
+                <h3>Human-approved actions</h3>
+                <p>Alerts go out on policy. Actions — a maintenance window, a ticket, a restart note — wait at a review checkpoint until a person approves them, and every decision lands in the audit log with a timestamp.</p>
+              </article>
+            </div>
+            <div class="count-row">
+              <div class="count-cell"><div class="cv"><span data-count="42">0</span></div><div class="ck">Sensors enumerated on rex</div></div>
+              <div class="count-cell"><div class="cv"><span data-count="30">0</span><small>s</small></div><div class="ck">Sample interval, day and night</div></div>
+              <div class="count-cell"><div class="cv"><span data-count="0">0</span></div><div class="ck">Runtime dependencies in the agent</div></div>
+            </div>
+            <div class="marquee" aria-label="Monitored protocols">
+              <div class="marquee-track" id="marqueeTrack">
+                <span>SMART wear <b>·</b></span><span>Thermal throttling <b>·</b></span><span>Inventory diff <b>·</b></span><span>Fan curves <b>·</b></span><span>ECC errors <b>·</b></span><span>Link drops <b>·</b></span><span>Swap pressure <b>·</b></span><span>Unsafe shutdowns <b>·</b></span><span>Reallocated sectors <b>·</b></span><span>Clock scaling <b>·</b></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="compare">
+          <div class="wrap">
+            <div class="sec-head">
+              <p class="idx">05 / Honest comparison</p>
+              <h2>Netdata and Grafana are great. They watch something else.</h2>
+              <p>Both are excellent at application and infrastructure metrics. LHI Cloud is deliberately narrower: the physical health of Linux machines, in depth. If you need APM traces, keep Grafana. If you need to know a disk is dying — that's us.</p>
+            </div>
+            <div class="table-scroll">
+              <table class="cmp">
+                <thead><tr><th scope="col">Capability</th><th scope="col" class="us">LHI Cloud</th><th scope="col">Netdata</th><th scope="col">Grafana Cloud</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Primary focus</th><td class="us">Physical hardware diagnostics</td><td>Full-stack real-time metrics</td><td>Metrics, logs, traces platform</td></tr>
+                  <tr><th scope="row">SMART disk health &amp; wear</th><td class="us"><span class="yes">Core feature</span> — wear %, sectors, power-on hours</td><td><span class="part">Partial</span> — via smartctl collector</td><td><span class="part">Partial</span> — needs node_exporter + smartctl exporter setup</td></tr>
+                  <tr><th scope="row">Hardware change detection</th><td class="us"><span class="yes">Built in</span> — inventory fingerprint diffed every boot</td><td><span class="no">Not a feature</span></td><td><span class="no">Not a feature</span></td></tr>
+                  <tr><th scope="row">Agent footprint</th><td class="us">Single static C binary, no dependencies</td><td>Larger agent with many collectors</td><td>Grafana Alloy agent, general-purpose</td></tr>
+                  <tr><th scope="row">Per-sensor thermals &amp; fans</th><td class="us"><span class="yes">Every hwmon sensor</span>, labelled per board</td><td><span class="part">Partial</span> — sensors collector</td><td><span class="part">Partial</span> — via exporters</td></tr>
+                  <tr><th scope="row">Application metrics / APM</th><td class="us"><span class="no">Deliberately not</span> — hardware only</td><td><span class="yes">Extensive</span></td><td><span class="yes">Extensive</span></td></tr>
+                  <tr><th scope="row">Pricing model</th><td class="us">Per machine; 3 free</td><td>Per node, free tier for small setups</td><td>Usage-based across data types</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cmp-note">Comparison is based on each product's public documentation and positioning, kept deliberately plain — run all three side by side and keep whichever earns it.</p>
+          </div>
+        </section>
+
+        <section class="block" id="plans">
+          <div class="wrap">
+            <div class="sec-head">
+              <p class="idx">06 / Seat plans</p>
+              <h2>Per machine. No per-metric surprises.</h2>
+              <p>You pay for the machines you monitor — not for how much data they produce. Pehli 3 machines hamesha free.</p>
+            </div>
+            <div class="bill-switch" role="group" aria-label="Billing period">
+              <span id="billThumb" aria-hidden="true"></span>
+              <button type="button" id="billMonthly" aria-pressed="true">Monthly</button>
+              <button type="button" id="billAnnual" aria-pressed="false">Annual<span class="save">−25%</span></button>
+            </div>
+            <div class="tiers" id="tiers">
+              <div class="tier">
+                <span class="tname">Free</span>
+                <div class="price">$<span class="price-stack"><span class="ps-in"><span>0</span><span>0</span></span></span><small>/ forever</small></div>
+                <p class="bill-note">3 machines · no card</p>
+                <p class="tdesc">For your workstation and a couple of homelab boxes.</p>
+                <ul><li>3 machines</li><li>All hardware telemetry incl. SMART</li><li>Hardware change feed</li><li>7 days of history</li><li>Email alerts</li></ul>
+                <button type="button" class="btn btn-line" data-goto-pilot>Start free</button>
+              </div>
+              <div class="tier hot">
+                <span class="tname">Pro<span class="pop">Most likely yours</span></span>
+                <div class="price">$<span class="price-stack"><span class="ps-in"><span>4</span><span>3</span></span></span><small>/ machine / month</small></div>
+                <p class="bill-note" data-bill-note>billed monthly</p>
+                <p class="tdesc">For small teams running real workloads on real iron.</p>
+                <ul><li>Unlimited machines, priced per box</li><li>13 months of history</li><li>Email + webhook alerts (Slack, Discord, custom)</li><li>Custom alert thresholds per machine</li><li>Weekly hardware health report</li></ul>
+                <button type="button" class="btn btn-white" data-goto-pilot>Join Pro pilot</button>
+              </div>
+              <div class="tier">
+                <span class="tname">Team</span>
+                <div class="price">$<span class="price-stack"><span class="ps-in"><span>9</span><span>7</span></span></span><small>/ machine / month</small></div>
+                <p class="bill-note" data-bill-note>billed monthly</p>
+                <p class="tdesc">For fleets, MSPs and anyone with a rack they didn't buy yesterday.</p>
+                <ul><li>Everything in Pro</li><li>Multiple seats &amp; roles</li><li>Fleet-wide change audit log</li><li>API access for inventory data</li><li>Priority support from the builder</li></ul>
+                <button type="button" class="btn btn-line" data-goto-pilot>Talk to us</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="faq">
+          <div class="wrap">
+            <div class="sec-head">
+              <p class="idx">07 / Questions</p>
+              <h2>Asked often, answered straight</h2>
+            </div>
+            <div class="faq">
+              <details><summary>How heavy is the agent, really?</summary><div class="ans"><p>It's a single static C11 binary — the same engine as the open-source project — with no interpreter and no runtime dependencies. It samples every 30 seconds and sleeps in between; on the developer's own workstation it is lost in the noise of a browser tab.</p></div></details>
+              <details><summary>What data leaves my machine?</summary><div class="ans"><p>Hardware metrics and the hardware inventory fingerprint only: temperatures, utilisation, SMART counters, device models and serials hashed at rest. No file contents, no process names, no user data. The exact field list is published in the engine repository.</p></div></details>
+              <details><summary>Which machines are supported?</summary><div class="ans"><p>Any x86-64 or ARM64 Linux with a 5.x+ kernel — bare metal, homelab boxes, VPS instances. SMART depth depends on the drive and controller; passthrough VMs report what the hypervisor exposes, and the dashboard says so honestly.</p></div></details>
+              <details><summary>Can it replace Netdata or Grafana for me?</summary><div class="ans"><p>Only if hardware health is all you watch. LHI Cloud does no application metrics, logs or traces on purpose. Plenty of setups will run it next to an existing stack — it answers the “is the machine itself okay?” question the others leave fuzzy.</p></div></details>
+              <details><summary>When does it launch?</summary><div class="ans"><p>The engine is real and open source today; the hosted cloud is in development. The pilot list gets the first invites, and early machines keep Pro pricing locked for a year.</p></div></details>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="block" id="download-agent">
+          <div class="wrap">
+            <style>
+              #download-agent .da-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+              #download-agent .da-card{background:#FFFFFF;border:1px solid #DFE1E6;border-radius:16px;padding:22px}
+              #download-agent .da-dark{background:#0A0B0E;color:#F6F6F5;border-radius:16px;padding:22px}
+              #download-agent .da-dark .da-muted{color:#A4AAB8}
+              #download-agent .da-mono{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+              #download-agent .da-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+              #download-agent .da-tile{border:1px solid #DFE1E6;border-radius:12px;padding:12px}
+              #download-agent .da-tile b{display:block;font-size:20px}
+              #download-agent .da-tile span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5B606B}
+              #download-agent .da-btn{display:inline-block;background:#0A0B0E;color:#FFFFFF;border-radius:9999px;padding:12px 22px;text-decoration:none;font-weight:600;margin:6px 6px 0 0}
+              #download-agent .da-btn-light{background:#FFFFFF;color:#0A0B0E;border:1px solid #DFE1E6}
+              #download-agent code{display:block;background:#0A0B0E;color:#EFECE0;border-radius:12px;padding:14px;font-size:13px;overflow-x:auto;white-space:pre;margin-top:12px}
+              #download-agent ol{margin:12px 0 0 18px;line-height:1.7}
+            </style>
+            <p class="da-mono" style="color:#2B4168">Real machine · Real agent · Download and run</p>
+            <h2 style="font-size:clamp(28px,4vw,44px);line-height:1.1;margin:8px 0">Our own machine is on it. Yours can be too.</h2>
+            <p style="color:#5B606B;max-width:640px">This is <b>rex</b>, the workstation LHI was built on — real snapshot taken 11 Dec 2026, 07:45 IST (not a live feed). Download the agent and the same readings appear for your own Linux PC in under a minute.</p>
+            <div class="da-grid">
+              <div class="da-card">
+                <p class="da-mono" style="color:#2B4168">rex · real snapshot · 11 Dec 2026 07:45 IST</p>
+                <h3 style="margin:8px 0 4px">AMD Ryzen 7 7445HS · Radeon 740M</h3>
+                <p style="color:#5B606B;margin:0">Debian GNU/Linux 13 · kernel 6.12.121+deb13-amd64 · WD PC SN5000S 512G NVMe</p>
+                <div class="da-tiles">
+                  <div class="da-tile"><span>CPU cores</span><b>12</b></div>
+                  <div class="da-tile"><span>CPU usage</span><b>9.8%</b></div>
+                  <div class="da-tile"><span>Load 1m</span><b>1.47</b></div>
+                  <div class="da-tile"><span>RAM</span><b>14 GiB</b></div>
+                  <div class="da-tile"><span>RAM used</span><b>8.1 GiB</b></div>
+                  <div class="da-tile"><span>Disk</span><b>453G · 21%</b></div>
+                  <div class="da-tile"><span>Temperature</span><b>49°C</b></div>
+                  <div class="da-tile"><span>SMART</span><b>unknown*</b></div>
+                </div>
+                <p style="color:#5B606B;font-size:13px">*SMART shows unknown until smartmontools is installed — the agent says so honestly instead of guessing. Other machines on this page are labelled demo data.</p>
+              </div>
+              <div class="da-dark">
+                <p class="da-mono" style="color:#A4AAB8">Download the agent · Linux + Windows · Python 3 · no pip installs</p>
+                <h3 style="margin:8px 0 4px;font-size:24px">Run it on your PC</h3>
+                <p class="da-muted" style="margin:0">One small Python file (stdlib only, ~10 KB). Read-only, outbound only, no sudo needed.</p>
+                <ol>
+                  <li>Download and unzip</li>
+                  <li>Linux: <b>python3 lhi_agent.py --serve 8765</b> · Windows: <b>python lhi_agent.py --serve 8765</b></li>
+                  <li>Open <b>http://127.0.0.1:8765</b> — your machine, live</li>
+                </ol>
+                <code>unzip lhi-agent.zip && cd lhi-agent
+python3 lhi_agent.py --serve 8765</code>
+                <a class="da-btn" href="/downloads/lhi-agent.zip" download>Download .zip</a>
+                <a class="da-btn da-btn-light" href="/downloads/lhi-agent.tar.gz" download>Download .tar.gz</a>
+                <p class="da-muted" style="font-size:13px">Also inside: install.sh (Linux), install.ps1 (Windows, no admin) and README. Windows: install Python from python.org, then <b>python lhi_agent.py --serve 8765</b>. Push mode posts JSON to your API every 30s. macOS not supported yet. Windows temperatures/SMART show n/a honestly.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="pilot">
+          <div class="wrap">
+            <div class="snd-frame pilot-frame">
+              <svg class="ht-strip" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100">
+                <defs>
+                  <pattern id="htpPilot" width="6" height="6" patternUnits="userSpaceOnUse">
+                    <circle cx="3" cy="3" r="1" fill="#EFECE0" opacity="0.4"/>
+                  </pattern>
+                </defs>
+                <rect width="100" height="100" fill="url(#htpPilot)"/>
+              </svg>
+              <div class="pilot-grid">
+                <div class="pilot-copy">
+                  <p class="idx">08 / Pilot request</p>
+                  <h2>Get paged before your disk dies.</h2>
+                  <p>Join the pilot for the hosted beta. First 3 machines free, no card, and the open-source engine stays free forever either way. Tell us which channels matter — the brief tunes itself to them.</p>
+                  <div class="chip-row" id="interestChips" role="group" aria-label="Channels you care about">
+                    <button type="button" class="chip" data-interest="SMART health" aria-pressed="true">SMART health</button>
+                    <button type="button" class="chip" data-interest="Thermals" aria-pressed="true">Thermals</button>
+                    <button type="button" class="chip" data-interest="Hardware changes" aria-pressed="false">Hardware changes</button>
+                    <button type="button" class="chip" data-interest="GPU" aria-pressed="false">GPU</button>
+                    <button type="button" class="chip" data-interest="Network" aria-pressed="false">Network</button>
+                  </div>
+                  <p class="pilot-est" id="pilotEst">Watching <b>3 machines</b> · <b>2 channels</b> in the brief · first brief lands <b>04:00 UTC</b> after install night.</p>
+                </div>
+                <div class="pilot-card" id="pilotCard">
+                  <form class="form-fade" id="pfForm" novalidate>
+                    <div class="field" id="fldName">
+                      <input type="text" id="pfName" autocomplete="name" />
+                      <label for="pfName">Your name</label>
+                      <div class="ferr"><span>Two characters or more, so the brief can say hello properly.</span></div>
+                    </div>
+                    <div class="field" id="fldEmail">
+                      <input type="email" id="pfEmail" autocomplete="email" />
+                      <label for="pfEmail">Work email</label>
+                      <div class="ferr"><span>That email doesn't look complete — check it and try again.</span></div>
+                    </div>
+                    <div class="field" id="fldMachines">
+                      <input type="number" id="pfMachines" min="1" max="10000" step="1" value="3" inputmode="numeric" />
+                      <label for="pfMachines">Machines to watch</label>
+                      <div class="ferr"><span>Between 1 and 10,000 machines — the first 3 are free either way.</span></div>
+                    </div>
+                    <button type="submit" class="btn btn-ink" id="pfSubmit" style="width:100%">Request pilot seat</button>
+                    <p class="pf-note">Prototype form — client-side only. Nothing is submitted, sent or stored anywhere; the receipt below is generated locally in your browser, and the real pilot opens with the beta.</p>
+                  </form>
+                  <div class="receipt hidden" id="receipt" role="status">
+                    <div class="stamp" aria-hidden="true">
+                      <svg class="stamp-in" width="92" height="92" viewBox="0 0 92 92">
+                        <circle cx="46" cy="46" r="42" fill="none" stroke="#2B4168" stroke-width="2"/>
+                        <circle cx="46" cy="46" r="33" fill="none" stroke="#2B4168" stroke-width="1"/>
+                        <path d="M32 47.5 L42 57 L61 36" fill="none" stroke="#2B4168" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <span class="rc-k">Pilot receipt · local only</span>
+                    <h3 id="rcCode">LHI-000000</h3>
+                    <p>Seat held for <b id="rcName">—</b> · <b id="rcEmail">—</b></p>
+                    <p id="rcDetail">—</p>
+                    <p>Nothing was submitted — this receipt exists only on this device, in this tab. When the beta opens, this code is how we'll match your request.</p>
+                    <div class="receipt-actions">
+                      <button type="button" class="btn btn-ink btn-sm" id="btnDownload">Download brief (.txt)</button>
+                      <button type="button" class="btn btn-line btn-sm" id="btnAgain">File another</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== DASHBOARD ==================== -->
+      <div id="viewDash" class="hidden">
+        <div class="wrap">
+          <div class="dash-head">
+            <div>
+              <h2>Fleet overview</h2>
+              <p class="sub">lhi-agent fleet · <span id="dashClock">—</span> · sample interval 30s</p>
+            </div>
+            <span class="demo-tag">Dashboard prototype — all readings simulated</span>
+          </div>
+
+          <div class="dash-grid">
+            <div class="machine-list" id="machineList" role="group" aria-label="Machines"></div>
+            <div class="dash-main">
+              <div class="row-top">
+                <div class="panel">
+                  <div class="health-wrap">
+                    <div class="health-ring">
+                      <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+                        <circle cx="66" cy="66" r="56" fill="none" stroke="#DFE1E6" stroke-width="10" />
+                        <circle id="healthArc" cx="66" cy="66" r="56" fill="none" stroke="#2B4168" stroke-width="10" stroke-linecap="round" stroke-dasharray="351.8" stroke-dashoffset="20" />
+                      </svg>
+                      <div class="health-num"><span><span id="healthNum">94</span><small>/ 100</small></span></div>
+                    </div>
+                    <div>
+                      <div class="health-label">Health score</div>
+                      <div class="health-sub" id="healthSub">All hardware nominal</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel">
+                  <div class="ph"><h3>Vitals</h3><span class="hint">live · simulated</span></div>
+                  <div class="gauges">
+                    <div class="gauge"><div class="g-head"><span class="g-name">CPU load</span><span class="g-val"><span id="gCpu">34</span>% <small id="gCpuSub">57°C</small></span></div><div class="meter"><i id="mCpu" style="width:34%"></i></div><div class="g-sub" id="gCpuMeta">12 threads</div></div>
+                    <div class="gauge"><div class="g-head"><span class="g-name">GPU</span><span class="g-val"><span id="gGpu">12</span>% <small id="gGpuSub">49°C</small></span></div><div class="meter"><i id="mGpu" style="width:12%"></i></div><div class="g-sub" id="gGpuMeta">Radeon iGPU</div></div>
+                    <div class="gauge"><div class="g-head"><span class="g-name">Memory</span><span class="g-val"><span id="gRam">61</span>% <small id="gRamSub">8.6 / 14 GB</small></span></div><div class="meter"><i id="mRam" style="width:61%"></i></div><div class="g-sub" id="gRamMeta">swap 0.2 GB · no ECC errors</div></div>
+                    <div class="gauge"><div class="g-head"><span class="g-name">Storage</span><span class="g-val"><span id="gSto">26</span>% <small id="gStoSub">126 / 476 GB</small></span></div><div class="meter"><i id="mSto" style="width:26%"></i></div><div class="g-sub" id="gStoMeta">2 physical devices</div></div>
+                    <div class="gauge"><div class="g-head"><span class="g-name">CPU temp</span><span class="g-val"><span id="gTmp">57</span>°C <small>package</small></span></div><div class="meter"><i id="mTmp" style="width:57%"></i></div><div class="g-sub" id="gTmpMeta">hottest core 63°C</div></div>
+                    <div class="gauge"><div class="g-head"><span class="g-name">Uptime</span><span class="g-val" id="gUp">6d 4h</span></div><div class="meter"><i id="mUp" style="width:88%"></i></div><div class="g-sub" id="gUpMeta">last boot fingerprint matched</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="ph">
+                  <h3>History</h3>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <div class="seg" id="metricSeg" role="group" aria-label="Metric">
+                      <button type="button" data-metric="cpu" aria-pressed="true">CPU %</button>
+                      <button type="button" data-metric="ram" aria-pressed="false">RAM %</button>
+                      <button type="button" data-metric="temp" aria-pressed="false">Temp °C</button>
+                      <button type="button" data-metric="net" aria-pressed="false">Network</button>
+                    </div>
+                    <div class="seg" id="rangeSeg" role="group" aria-label="Time range">
+                      <button type="button" data-range="live" aria-pressed="true">Live</button>
+                      <button type="button" data-range="1h" aria-pressed="false">1h</button>
+                      <button type="button" data-range="24h" aria-pressed="false">24h</button>
+                      <button type="button" data-range="7d" aria-pressed="false">7d</button>
+                      <button type="button" data-range="30d" aria-pressed="false">30d</button>
+                    </div>
+                  </div>
+                </div>
+                <canvas id="mainChart"></canvas>
+                <div class="chart-legend">
+                  <span>now <b id="lgNow">—</b></span>
+                  <span>avg <b id="lgAvg">—</b></span>
+                  <span>peak <b id="lgPeak">—</b></span>
+                  <span id="lgUnit">CPU utilisation · %</span>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="panel">
+                  <div class="ph"><h3>SMART health</h3><span class="hint">per physical device</span></div>
+                  <table class="smart">
+                    <thead><tr><th>Device</th><th>Health</th><th>Temp</th><th>Power-on</th><th>Status</th></tr></thead>
+                    <tbody id="smartBody"></tbody>
+                  </table>
+                </div>
+                <div class="panel">
+                  <div class="ph"><h3>Network</h3><span class="hint" id="netIface">eth0 · 1 Gbps link</span></div>
+                  <div class="net-nums">
+                    <div class="net-num"><div class="k">Download</div><div class="v"><span id="netDown">182</span> <small>Mb/s</small></div></div>
+                    <div class="net-num"><div class="k">Upload</div><div class="v"><span id="netUp">46</span> <small>Mb/s</small></div></div>
+                  </div>
+                  <canvas id="netChart" aria-hidden="true"></canvas>
+                </div>
+              </div>
+
+              <div class="row-2b">
+                <div class="panel">
+                  <div class="ph"><h3>Hardware inventory</h3><span class="hint">fingerprinted at boot</span></div>
+                  <ul class="inv-list" id="invList"></ul>
+                </div>
+                <div class="panel">
+                  <div class="ph"><h3>Change detection</h3><span class="hint">inventory diff · newest first</span></div>
+                  <ul class="feed" id="eventFeed"></ul>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="ph"><h3>Alerts</h3><span class="hint">thresholds apply to the selected machine · drag a slider, watch the status</span></div>
+                <div class="rule">
+                  <div class="rule-head"><label for="ruleTemp">CPU package temperature above</label><output id="outTemp">85°C</output></div>
+                  <input type="range" id="ruleTemp" min="50" max="100" step="1" value="85" />
+                  <p class="status" id="stTemp">—</p>
+                </div>
+                <div class="rule">
+                  <div class="rule-head"><label for="ruleDisk">Any disk SMART health below</label><output id="outDisk">70%</output></div>
+                  <input type="range" id="ruleDisk" min="40" max="99" step="1" value="70" />
+                  <p class="status" id="stDisk">—</p>
+                </div>
+                <div class="rule">
+                  <div class="rule-head"><label for="ruleLoad">Sustained CPU load above (15 min)</label><output id="outLoad">90%</output></div>
+                  <input type="range" id="ruleLoad" min="50" max="100" step="1" value="90" />
+                  <p class="status" id="stLoad">—</p>
+                </div>
+                <div class="chan">
+                  <div class="chan-row">
+                    <label class="switch"><input type="checkbox" id="chEmail" checked /> Email alerts</label>
+                    <input type="email" id="chEmailAddr" value="alerts@example.com" aria-label="Alert email address" />
+                  </div>
+                  <div class="chan-row">
+                    <label class="switch"><input type="checkbox" id="chHook" /> Webhook</label>
+                    <input type="url" id="chHookUrl" placeholder="https://hooks.example.com/lhi" aria-label="Webhook URL" />
+                    <button type="button" class="btn btn-line btn-sm" id="btnTestHook">Send test</button>
+                  </div>
+                  <p class="chan-msg" id="chanMsg">Config is a mock in this prototype — nothing is saved or sent.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a class="brand" href="#" id="brandFoot">
+              <svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><g fill="#2B4168"><circle cx="4" cy="4" r="2.4"/><circle cx="13.5" cy="4" r="2.4"/><circle cx="23" cy="4" r="2.4" fill="#A4AAB8"/><circle cx="4" cy="13.5" r="2.4"/><circle cx="13.5" cy="13.5" r="3.4" fill="#0A0B0E"/><circle cx="23" cy="13.5" r="2.4"/><circle cx="4" cy="23" r="2.4" fill="#A4AAB8"/><circle cx="13.5" cy="23" r="2.4"/><circle cx="23" cy="23" r="2.4" fill="#EFECE0" stroke="#DFE1E6"/></g></svg>
+              <span class="brand-name">LHI Cloud</span>
+            </a>
+            <p>Hosted hardware intelligence for Linux machines. Built by Keshav Kumar (z3nGENZ) on the open-source Linux Hardware Intelligence engine — a C11 hardware monitoring tool running today on the workstation “rex”.</p>
+            <p>Prototype: dashboard readings are simulated demo data, labelled as such. No customers, testimonials or results are claimed anywhere on this page.</p>
+            <p class="foot-pitch">HALFTONE FIELD 01 · PITCH <b id="footPitch">6.0 PX</b> · DRIFT LIVE · POSTER FALLBACK ARMED</p>
+          </div>
+          <div class="foot-col">
+            <h4>Platform</h4>
+            <a href="#channels">Channels</a>
+            <a href="#modalities">Modalities</a>
+            <a href="#plans">Plans</a>
+            <button type="button" data-goto-dash-link>Dashboard prototype</button>
+          </div>
+          <div class="foot-col">
+            <h4>Explore</h4>
+            <a href="https://github.com/z3nGENZ/linux-hardware-intelligence" target="_blank" rel="noopener">Engine repo</a>
+            <a href="https://github.com/z3nGENZ" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://z3ngenz.github.io" target="_blank" rel="noopener">Portfolio</a>
+          </div>
+          <div class="foot-col">
+            <h4>Company</h4>
+            <button type="button" data-modal="about">About</button>
+            <button type="button" data-modal="privacy">Privacy &amp; data</button>
+            <button type="button" data-modal="resources">Resources</button>
+          </div>
+        </div>
+        <div class="wordmark" aria-hidden="true">LHI CLOUD</div>
+        <div class="foot-base">
+          <span>© 2026 LHI Cloud — a product prototype by z3nGENZ</span>
+          <button type="button" class="btn btn-line btn-sm" id="toTop">Back to top</button>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-back hidden" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal">
+        <h3 id="modalTitle">About</h3>
+        <div id="modalBody"></div>
+        <div class="mx"><button type="button" class="btn btn-ink btn-sm" id="modalClose">Close</button></div>
+      </div>
+    </div>
+
+    
+  <script src="/app.js"></script></body>
+</html>
